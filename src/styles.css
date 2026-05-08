@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: 'Aeonik';
+  src: url('assets/fonts/AeonikTRIAL-Regular.otf') format('.otf');
+  font-weight: 500;
+  font-style: normal;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: 'Aeonik', sans-serif; }

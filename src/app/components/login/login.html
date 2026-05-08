@@ -1,0 +1,142 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <!-- Colonne gauche : Formulaire -->
+    <div class="login-form-section">
+      <div class="login-header">
+        <div class="logo">
+          <img src="/assets/images/Logo.svg" alt="Etic Europe" class="logo-img">
+        </div>
+        <h1 class="welcome-title">Welcome back!</h1>
+      </div>
+
+      <form class="login-form" (ngSubmit)="onLogin()" #loginForm="ngForm">
+        <!-- Champ Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="credentials.email"
+              required
+              email
+              #emailInput="ngModel"
+              class="form-input"
+              placeholder="adresse@mail.com"
+              autocomplete="username">
+            <div *ngIf="emailInput.invalid && emailInput.touched" class="error-message">
+              <span *ngIf="emailInput.errors?.['required']">L'email est requis</span>
+              <span *ngIf="emailInput.errors?.['email']">Format d'email invalide</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Champ Password -->
+        <div class="form-group">
+          <div class="password-label-row">
+            <label for="password" class="form-label">Password</label>
+            <a href="#" class="forgot-password" (click)="onForgotPassword($event)">Forgot your password?</a>
+          </div>
+          <div class="input-wrapper">
+            <div class="password-input-group">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                id="password"
+                name="password"
+                [(ngModel)]="credentials.password"
+                required
+                minlength="6"
+                #passwordInput="ngModel"
+                class="form-input password-input"
+                placeholder="••••••••"
+                autocomplete="current-password">
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="togglePasswordVisibility()"
+                aria-label="Show password">
+                <i class="icon-eye" [class.icon-eye-off]="showPassword"></i>
+              </button>
+            </div>
+            <div *ngIf="passwordInput.invalid && passwordInput.touched" class="error-message">
+              <span *ngIf="passwordInput.errors?.['required']">Le mot de passe est requis</span>
+              <span *ngIf="passwordInput.errors?.['minlength']">Minimum 6 caractères</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkbox Remember me -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              name="rememberMe"
+              [(ngModel)]="credentials.rememberMe"
+              class="checkbox-input">
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-text">Always remember me</span>
+          </label>
+        </div>
+
+        <!-- Bouton Login -->
+        <div class="form-group">
+          <button
+            type="submit"
+            class="login-btn"
+            [disabled]="loginForm.invalid || isLoading">
+            <span *ngIf="!isLoading">Login</span>
+            <span *ngIf="isLoading" class="loading-spinner"></span>
+          </button>
+        </div>
+
+        <!-- Message de sécurité -->
+        <div class="security-message">
+          <i class="icon-shield"></i>
+          <span>Secure connection with 2FA protection</span>
+        </div>
+      </form>
+
+      <!-- Footer du formulaire -->
+      <div class="login-footer">
+        <div class="footer-links">
+          <a href="#" class="footer-link">FAQ</a>
+          <a href="#" class="footer-link">Etic Europe</a>
+          <a href="#" class="footer-link">Contacts</a>
+        </div>
+        
+        <div class="language-selector">
+          <button class="lang-btn" [class.active]="currentLang === 'fr'" (click)="changeLanguage('fr')">Fr</button>
+          <button class="lang-btn" [class.active]="currentLang === 'en'" (click)="changeLanguage('en')">En</button>
+          <button class="lang-btn" [class.active]="currentLang === 'zh'" (click)="changeLanguage('zh')">中文</button>
+        </div>
+
+        <div class="copyright">
+          © 2026 Etic Europe Group. All rights reserved.
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne droite : Image/Illustration (optionnelle) -->
+    <div class="login-hero-section">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h2>Etic RFID System</h2>
+          <p>Gestion complète des étiquettes RFID et systèmes d'impression</p>
+        </div>
+        <div class="hero-image">
+          <!-- Remplacez par votre image -->
+          <div class="placeholder-image">
+            <svg width="300" height="300" viewBox="0 0 300 300">
+              <rect width="300" height="300" fill="#f5f7fa" rx="16"/>
+              <path d="M100 120 L200 120 L200 180 L100 180 Z" fill="#e9ecef" stroke="#adb5bd" stroke-width="2"/>
+              <circle cx="150" cy="150" r="40" fill="#59A735" opacity="0.1"/>
+              <path d="M130 140 L150 160 L170 130" stroke="#59A735" stroke-width="3" fill="none"/>
+              <text x="150" y="220" text-anchor="middle" fill="#6c757d" font-size="14">RFID & Printing System</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

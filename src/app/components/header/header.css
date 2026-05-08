@@ -1,0 +1,93 @@
+/* === HEADER GLOBAL === */
+.app-header {
+  font-family: 'Aeonik', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background-color: #ffffff;
+  height: 78px;
+  border-bottom: 1px solid #ddd; /* Petit trait subtil pour définir le header */
+}
+
+/* === SECTION GAUCHE === */
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2a2a2a;
+}
+.logo-image {
+  height: 32px;
+  width: auto;
+}
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* === SECTION DROITE === */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.right-section a {
+  text-decoration: none;
+  font-size: 18px;
+  color: #2a2a2a;
+  font-weight: 550;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.right-section a:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+/* === MENU MOBILE === */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .right-section {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  .right-section.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .app-header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 20px;
+  }
+}

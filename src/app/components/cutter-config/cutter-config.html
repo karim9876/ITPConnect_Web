@@ -1,0 +1,39 @@
+<div class="modal-content">
+
+  <div class="modal-header">
+    <h2>Cutter</h2>
+    <button class="close-btn" (click)="cancel.emit()">×</button>
+  </div>
+
+  <div class="modal-body">
+
+    <h3 class="section-title">Config</h3>
+
+    <div class="form-row horizontal-row">
+      <label class="form-label">Cutter activation</label>
+      <select [(ngModel)]="cutter.activation" class="form-input select-custom">
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <div class="form-row horizontal-row">
+      <label class="form-label">Cutter distance (cm)</label>
+      <input
+        type="number"
+        class="form-input"
+        [(ngModel)]="cutter.distance">
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-cancel icon-left" (click)="cancel.emit()">
+         Back
+      </button>
+
+      <button class="btn btn-next icon-right" (click)="onNext()">
+        Next
+      </button>
+    </div>
+
+  </div>
+</div>

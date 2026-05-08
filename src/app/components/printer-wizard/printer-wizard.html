@@ -1,0 +1,39 @@
+<!-- printer-wizard.html (ajouter au début du modal-content) -->
+<div class="modal-overlay" (click)="close.emit()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <!-- Indicateur de chargement -->
+    <div *ngIf="isLoading" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Enregistrement en cours...</p>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div *ngIf="errorMessage" class="error-alert">
+      {{ errorMessage }}
+      <button (click)="errorMessage = null">×</button>
+    </div>
+
+    <!-- Step 1: Add Printer -->
+    <app-add-printer
+      *ngIf="currentStep === 'printer' && !isLoading"
+      (cancel)="onPrinterCancel()"
+      (next)="onPrinterNext($event)">
+    </app-add-printer>
+
+    <!-- Step 2: Cutter Config -->
+    <app-cutter-config
+      *ngIf="currentStep === 'cutter' && !isLoading"
+      (cancel)="onCutterCancel()"
+      (next)="onCutterNext($event)">
+    </app-cutter-config>
+
+    <!-- Step 3: Reader Config -->
+    <app-reader-config
+      *ngIf="currentStep === 'reader' && !isLoading"
+      (cancel)="onReaderCancel()"
+      (next)="onReaderNext($event)">
+    </app-reader-config>
+
+  </div>
+</div>

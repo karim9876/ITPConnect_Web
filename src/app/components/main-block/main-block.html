@@ -1,0 +1,170 @@
+<div class="main-block">
+
+
+    <!-- LABELS BLOCK -->
+    <div
+      class="chip-container"
+      [class.edit-mode]="isEditing"
+    >
+
+      <div
+        class="chip"
+        *ngFor="let label of labels; let i = index"
+        [class.active]="selectedLabel === label.id"
+        (click)="selectLabel(label.id)"
+      >
+        {{ label.name }}
+
+        <!-- REMOVE ICON (EDIT MODE ONLY) -->
+        <span
+          class="chip-remove"
+          *ngIf="isEditing"
+          (click)="removeLabel(i); $event.stopPropagation()"
+        >
+          <img src="assets/images/remove.svg" alt="Remove">
+        </span>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="chip-actions">
+
+        <!-- VIEW MODE -->
+        <button
+          *ngIf="!isEditing"
+          class="icon-btn"
+          (click)="startEdit()"
+        >
+          <img src="assets/images/Editing.svg" alt="Edit">
+        </button>
+
+        <!-- EDIT MODE -->
+        <ng-container *ngIf="isEditing">
+
+          <button
+            class="icon-btn cancel"
+            (click)="cancelEdit()"
+          >
+            <img src="assets/images/X_dark.svg" alt="Cancel">
+          </button>
+
+          <button
+            class="icon-btn confirm"
+            (click)="confirmEdit()"
+          >
+            <img src="assets/images/check.svg" alt="Confirm">
+          </button>
+
+        </ng-container>
+
+      </div>
+
+    </div>
+
+
+
+
+  <!-- CUSTOMER -->
+  <label class="label">Select</label>
+  <select [(ngModel)]="customer" class="select" (change)="mode = null">
+    <option value="" disabled selected>Select customer</option>
+    <option value="customer1">Customer 1</option>
+    <option value="customer2">Customer 2</option>
+    <option value="importRtp">Import RTP</option>
+  </select>
+
+  <!-- MODES -->
+  <div class="mode-buttons">
+
+    <!-- NORMAL MODE -->
+    <ng-container *ngIf="!isImportRtp">
+      <button
+        class="mode-btn"
+        [class.active]="mode === 'PO'"
+        (click)="selectMode('PO')">
+        By PO
+      </button>
+
+      <button
+        class="mode-btn"
+        [class.active]="mode === 'ID'"
+        (click)="selectMode('ID')">
+        By ID
+      </button>
+    </ng-container>
+
+    <!-- IMPORT RTP MODE -->
+    <ng-container *ngIf="isImportRtp">
+      <button
+        class="mode-btn"
+        [class.active]="mode === 'RECTO'"
+        (click)="selectMode('RECTO')">
+        Recto
+      </button>
+
+      <button
+        class="mode-btn"
+        [class.active]="mode === 'VERSO'"
+        (click)="selectMode('VERSO')">
+        Verso
+      </button>
+    </ng-container>
+
+  </div>
+
+  <!-- INPUTS -->
+  <ng-container *ngIf="!isImportRtp">
+
+    <div *ngIf="mode === 'PO'">
+      <label class="label">PO</label>
+      <input class="input" placeholder="PO number" [(ngModel)]="poNumber">
+    </div>
+
+    <div *ngIf="mode === 'ID'">
+      <label class="label">ID</label>
+      <input class="input" placeholder="ID" [(ngModel)]="idValue">
+    </div>
+
+  </ng-container>
+
+    <ng-container *ngIf="isImportRtp">
+    <label class="label">RTP's folder</label>
+
+    <div class="folder-select">
+
+        <button
+        type="button"
+        class="btn-folder"
+        (click)="folderInput.click()">
+        📁 Choose folder
+        </button>
+
+        <span class="folder-name" *ngIf="folderName">
+        {{ folderName }} ({{ filesCount }} files)
+        </span>
+
+        <input
+        #folderInput
+        type="file"
+        webkitdirectory
+        directory
+        hidden
+        (change)="onFolderSelected($event)">
+    </div>
+        <div class="file-hint">
+      Accepted formats: PNG, JPG, JPEG, BMP, PDF
+    </div>
+    </ng-container>
+
+
+  <!-- ACTION BUTTON -->
+  <button
+    class="download-btn"
+    [class.active]="canSubmit"
+    [disabled]="!canSubmit"
+    (click)="submit()">
+
+    {{ isImportRtp ? 'Import RTPs' : 'Download PO' }}
+
+  </button>
+
+</div>

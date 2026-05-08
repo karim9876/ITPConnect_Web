@@ -1,0 +1,15 @@
+<header class="app-header">
+  <div class="left-section logo">
+    <img class="logo-image" src="assets/images/Logo.png" alt="Logo">
+    <span class="title">ITP Connect</span>
+  </div>
+
+  <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+
+  <nav class="right-section" [class.open]="menuOpen">
+    <a (click)="onAddPrinter()" class="nav-link">Add printer</a>
+    <a href="#" class="nav-link">Media settings</a>
+    <a href="#" class="nav-link">Language</a>
+    <a href="#" class="nav-link">Help</a>
+  </nav>
+</header>

@@ -1,0 +1,288 @@
+/* === Styles ESSENTIELS pour cutter-config === */
+.modal-header {
+  padding: 12px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1D1D1B;
+  flex: 1;
+  text-align: left;
+}
+
+.close-btn {
+  background: #f8f9fa;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #555;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 300;
+  padding: 0;
+  line-height: 1;
+  z-index: 1;
+}
+
+.close-btn:hover {
+  background-color: #e9ecef;
+  color: #333;
+}
+
+.modal-body {
+  padding: 20px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+/* Layout horizontal */
+.form-row.horizontal-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+  
+.form-label {
+  font-family: 'Inter', sans-serif;
+  min-width: 200px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2E2D2C;
+}
+
+.form-input {
+  width: 100%;
+  max-width: 180px;
+  height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #999999;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #999999;
+  box-sizing: border-box;
+  margin-left: auto;
+  
+    -webkit-appearance: none; /* Chrome / Safari */
+  -moz-appearance: none;    /* Firefox */
+  appearance: none;         /* Standard */
+
+  background-color: #fff;
+}
+.form-input.select-custom {
+  background-image: url('/assets/images/arrow-down.svg');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 21px;
+  padding-right: 36px; /* espace pour la flèche */
+  cursor: pointer;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #e9ecef;
+  flex-shrink: 0; /* empêche les boutons de rétrécir */
+}
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.btn-next {
+  background-color: #59A735;
+  color: white;
+  max-width: 137px;
+  max-height: 34px;
+}
+.icon-left {
+   color: white;
+  padding-left: 44px;
+  background-image: url('/assets/images/fleche_gauche.svg');
+  background-repeat: no-repeat;
+  background-position: 18px center;
+  background-size: 18px 18px;
+}
+.icon-right {
+   color: white;
+  padding-right: 44px;
+  background-image: url('/assets/images/tik.svg');
+  background-repeat: no-repeat;
+  background-position:right  18px center;
+  background-size: 18px 18px;
+}
+.btn-next:hover:not(:disabled) {
+  background-color: #4a8c2d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(89, 167, 53, 0.2);
+}
+
+.btn-cancel {
+  background-color: #555555;
+  color: white;
+  max-width: 106px;
+  max-height: 34px;
+}
+
+.btn-cancel:hover {
+  background-color: #444444;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 95%;
+    margin: 10px;
+      max-height: 90vh;       /* limite à la hauteur écran */
+  display: flex;
+  flex-direction: column;
+  }
+  
+  .form-label {
+    min-width: auto;
+    text-align: left;
+    width: 100%;
+  }
+  
+  .modal-header h2 {
+    margin-left: 0;
+    font-size: 20px;
+  }
+  
+  .close-btn {
+    position: absolute;
+    right: 20px;
+  }
+}
+@media (max-height: 700px), (max-width: 768px) {
+  .modal-body {
+    overflow-y: auto;
+  }
+}
+
+
+.error-message-global {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c6cb;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.error-message-global button {
+  background: none;
+  border: none;
+  color: #721c24;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 0 0 10px;
+  font-weight: bold;
+}
+
+/* Wrapper pour les champs avec validation */
+.form-control-wrapper {
+  width: 100%;
+  max-width: 180px;
+  margin-left: auto;
+}
+
+/* Message d'erreur sous l'input */
+.error-message {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* Style pour le bouton désactivé */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Bordure rouge pour l'input en erreur */
+.form-input.ng-invalid.ng-touched,
+.form-input.invalid {
+  border-color: #dc3545;
+  background-color: #fff8f8;
+}
+
+.form-input.ng-invalid.ng-touched:focus,
+.form-input.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Animation pour l'apparition des erreurs */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.error-message {
+  animation: fadeIn 0.3s ease;
+}
+
+.error-message-global {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Style spécifique pour le champ IP quand requis */
+.form-row.horizontal-row.required .form-label::after {
+  content: " *";
+  color: #dc3545;
+}
+
+/* Ajustement pour les lignes de formulaire avec erreur */
+.form-row.horizontal-row.has-error {
+  margin-bottom: 20px; /* Plus d'espace pour le message d'erreur */
+}
+
+/* Style pour le select quand TagMaster est activé */
+.form-input.select-custom.required {
+  border-color: #007bff;
+  background-color: #f8fbff;
+}
+

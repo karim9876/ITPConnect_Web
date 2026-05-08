@@ -1,0 +1,64 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <h2>TagMaster</h2>
+    <button class="close-btn" (click)="cancel.emit()">×</button>
+  </div>
+
+  <div class="modal-body">
+    <h3 class="section-title">Config</h3>
+
+    <!-- Message d'erreur global -->
+    <div *ngIf="!formValid && errorMessage" class="error-message-global">
+      <span>{{ errorMessage }}</span>
+      <button (click)="formValid = true; errorMessage = ''">×</button>
+    </div>
+
+    <!-- Activation avec classe conditionnelle -->
+    <div class="form-row horizontal-row" 
+         [class.required]="reader.activation === 'yes'">
+      <label class="form-label">TagMaster activation</label>
+      <div class="form-control-wrapper">
+        <select 
+          [(ngModel)]="reader.activation" 
+          (change)="onActivationChange()"
+          class="form-input select-custom"
+          [class.required]="reader.activation === 'yes'">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Champ IP avec validation -->
+    <div class="form-row horizontal-row" 
+         [class.has-error]="reader.activation === 'yes' && !reader.IP_Name?.trim()"
+         [class.required]="reader.activation === 'yes'">
+      <label class="form-label">Reader IP / Name</label>
+      <div class="form-control-wrapper">
+        <input 
+          type="text"
+          class="form-input" 
+          [class.invalid]="reader.activation === 'yes' && !reader.IP_Name?.trim()"
+          placeholder="192.168.1.60"
+          [(ngModel)]="reader.IP_Name"
+          [required]="reader.activation === 'yes'">
+        
+        <!-- Message d'erreur conditionnel -->
+        <div *ngIf="reader.activation === 'yes' && !reader.IP_Name?.trim()" 
+             class="error-message">
+          L'adresse IP est requise quand TagMaster est activé
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-cancel icon-left" (click)="cancel.emit()">Back</button>
+      <button 
+        class="btn btn-next icon-right" 
+        (click)="onNext()"
+        [disabled]="reader.activation === 'yes' && !reader.IP_Name?.trim()">
+        Add printer
+      </button>
+    </div>
+  </div>
+</div>
