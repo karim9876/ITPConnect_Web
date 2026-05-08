@@ -18,7 +18,7 @@ export class LoginComponent {
     password: 'password123',
     rememberMe: true
   };
-
+  //test
   showPassword = false;
   isLoading = false;
   currentLang = 'en';
